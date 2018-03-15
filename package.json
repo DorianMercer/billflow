@@ -1,0 +1,21 @@
+{
+  "name": "billflow",
+  "version": "1.4.0",
+  "description": "B2B subscription billing & invoicing platform",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node test/run.js",
+    "start": "node src/http/server.js",
+    "billing-run": "node bin/billflow.js billing-run",
+    "lint": "eslint src test"
+  },
+  "dependencies": {
+    "express": "^4.16.0",
+    "pg": "^7.4.0"
+  },
+  "devDependencies": {
+    "eslint": "^4.19.0"
+  },
+  "engines": { "node": ">=8" },
+  "license": "MIT"
+}
