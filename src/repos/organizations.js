@@ -18,4 +18,8 @@ function list(store) {
   return store.all('organizations');
 }
 
-module.exports = { create, get, list };
+function findBySlug(store, slug) {
+  return store.findOne('organizations', (o) => o.slug === slug);
+}
+
+module.exports = { create, get, list, findBySlug };
