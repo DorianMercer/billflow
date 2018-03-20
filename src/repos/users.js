@@ -1,0 +1,18 @@
+'use strict';
+
+// Repository for `users`.
+function create(store, data) {
+  return store.insert('users', {
+    org_id: data.org_id,
+    email: data.email,
+    name: data.name,
+    role: data.role,
+    createdAt: data.createdAt || new Date().toISOString(),
+  });
+}
+
+function get(store, id) {
+  return store.get('users', id);
+}
+
+module.exports = { create, get };
