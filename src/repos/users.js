@@ -19,4 +19,8 @@ function list(store) {
   return store.all('users');
 }
 
-module.exports = { create, get, list };
+function findByEmail(store, email) {
+  return store.findOne('users', (u) => u.email === email);
+}
+
+module.exports = { create, get, list, findByEmail };
