@@ -15,4 +15,8 @@ function get(store, id) {
   return store.get('api_keys', id);
 }
 
-module.exports = { create, get };
+function list(store) {
+  return store.all('api_keys');
+}
+
+module.exports = { create, get, list };
