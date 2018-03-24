@@ -19,4 +19,8 @@ function list(store) {
   return store.all('api_keys');
 }
 
-module.exports = { create, get, list };
+function byPrefix(store, prefix) {
+  return store.findOne('api_keys', (k) => k.prefix === prefix && !k.revoked_at);
+}
+
+module.exports = { create, get, list, byPrefix };
