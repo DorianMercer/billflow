@@ -27,4 +27,8 @@ function update(store, id, patch) {
   return store.update('api_keys', id, patch);
 }
 
-module.exports = { create, get, list, byPrefix, update };
+function remove(store, id) {
+  return store.remove('api_keys', id);
+}
+
+module.exports = { create, get, list, byPrefix, update, remove };
