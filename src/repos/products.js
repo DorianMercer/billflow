@@ -1,0 +1,18 @@
+'use strict';
+
+// Repository for `products`.
+function create(store, data) {
+  return store.insert('products', {
+    org_id: data.org_id,
+    name: data.name,
+    code: data.code,
+    active: data.active,
+    createdAt: data.createdAt || new Date().toISOString(),
+  });
+}
+
+function get(store, id) {
+  return store.get('products', id);
+}
+
+module.exports = { create, get };
