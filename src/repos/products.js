@@ -19,4 +19,8 @@ function list(store) {
   return store.all('products');
 }
 
-module.exports = { create, get, list };
+function byCode(store, code) {
+  return store.findOne('products', (p) => p.code === code);
+}
+
+module.exports = { create, get, list, byCode };
