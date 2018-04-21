@@ -23,4 +23,8 @@ function list(store) {
   return store.all('plans');
 }
 
-module.exports = { create, get, list };
+function byProduct(store, productId) {
+  return store.find('plans', (p) => p.product_id === productId);
+}
+
+module.exports = { create, get, list, byProduct };
