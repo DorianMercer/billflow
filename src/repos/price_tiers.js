@@ -15,4 +15,8 @@ function get(store, id) {
   return store.get('price_tiers', id);
 }
 
-module.exports = { create, get };
+function list(store) {
+  return store.all('price_tiers');
+}
+
+module.exports = { create, get, list };
