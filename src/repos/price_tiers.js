@@ -19,4 +19,8 @@ function list(store) {
   return store.all('price_tiers');
 }
 
-module.exports = { create, get, list };
+function byPlan(store, planId) {
+  return store.find('price_tiers', (t) => t.plan_id === planId).sort((a, b) => (a.up_to || Infinity) - (b.up_to || Infinity));
+}
+
+module.exports = { create, get, list, byPlan };
