@@ -27,4 +27,8 @@ function update(store, id, patch) {
   return store.update('price_tiers', id, patch);
 }
 
-module.exports = { create, get, list, byPlan, update };
+function remove(store, id) {
+  return store.remove('price_tiers', id);
+}
+
+module.exports = { create, get, list, byPlan, update, remove };
