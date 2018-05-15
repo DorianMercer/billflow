@@ -1,0 +1,19 @@
+'use strict';
+
+// Repository for `subscriptions`.
+function create(store, data) {
+  return store.insert('subscriptions', {
+    customer_id: data.customer_id,
+    status: data.status,
+    current_period_start: data.current_period_start,
+    current_period_end: data.current_period_end,
+    cancel_at_period_end: data.cancel_at_period_end,
+    createdAt: data.createdAt || new Date().toISOString(),
+  });
+}
+
+function get(store, id) {
+  return store.get('subscriptions', id);
+}
+
+module.exports = { create, get };
