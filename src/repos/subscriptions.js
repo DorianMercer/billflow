@@ -20,4 +20,8 @@ function list(store) {
   return store.all('subscriptions');
 }
 
-module.exports = { create, get, list };
+function byCustomer(store, customerId) {
+  return store.find('subscriptions', (s) => s.customer_id === customerId);
+}
+
+module.exports = { create, get, list, byCustomer };
