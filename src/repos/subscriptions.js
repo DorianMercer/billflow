@@ -24,4 +24,8 @@ function byCustomer(store, customerId) {
   return store.find('subscriptions', (s) => s.customer_id === customerId);
 }
 
-module.exports = { create, get, list, byCustomer };
+function active(store, _) {
+  return store.find('subscriptions', (s) => s.status === 'active' || s.status === 'past_due');
+}
+
+module.exports = { create, get, list, byCustomer, active };
