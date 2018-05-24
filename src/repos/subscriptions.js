@@ -32,4 +32,8 @@ function update(store, id, patch) {
   return store.update('subscriptions', id, patch);
 }
 
-module.exports = { create, get, list, byCustomer, active, update };
+function remove(store, id) {
+  return store.remove('subscriptions', id);
+}
+
+module.exports = { create, get, list, byCustomer, active, update, remove };
