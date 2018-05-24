@@ -28,4 +28,8 @@ function active(store, _) {
   return store.find('subscriptions', (s) => s.status === 'active' || s.status === 'past_due');
 }
 
-module.exports = { create, get, list, byCustomer, active };
+function update(store, id, patch) {
+  return store.update('subscriptions', id, patch);
+}
+
+module.exports = { create, get, list, byCustomer, active, update };
