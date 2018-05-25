@@ -14,4 +14,8 @@ function get(store, id) {
   return store.get('subscription_items', id);
 }
 
-module.exports = { create, get };
+function list(store) {
+  return store.all('subscription_items');
+}
+
+module.exports = { create, get, list };
