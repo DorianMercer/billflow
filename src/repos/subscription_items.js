@@ -1,0 +1,17 @@
+'use strict';
+
+// Repository for `subscription_items`.
+function create(store, data) {
+  return store.insert('subscription_items', {
+    subscription_id: data.subscription_id,
+    plan_id: data.plan_id,
+    quantity: data.quantity,
+    createdAt: data.createdAt || new Date().toISOString(),
+  });
+}
+
+function get(store, id) {
+  return store.get('subscription_items', id);
+}
+
+module.exports = { create, get };
