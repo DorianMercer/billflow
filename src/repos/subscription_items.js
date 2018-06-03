@@ -18,4 +18,8 @@ function list(store) {
   return store.all('subscription_items');
 }
 
-module.exports = { create, get, list };
+function bySubscription(store, subId) {
+  return store.find('subscription_items', (i) => i.subscription_id === subId);
+}
+
+module.exports = { create, get, list, bySubscription };
