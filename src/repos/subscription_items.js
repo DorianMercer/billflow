@@ -22,4 +22,8 @@ function bySubscription(store, subId) {
   return store.find('subscription_items', (i) => i.subscription_id === subId);
 }
 
-module.exports = { create, get, list, bySubscription };
+function update(store, id, patch) {
+  return store.update('subscription_items', id, patch);
+}
+
+module.exports = { create, get, list, bySubscription, update };
