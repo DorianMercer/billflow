@@ -26,4 +26,8 @@ function update(store, id, patch) {
   return store.update('subscription_items', id, patch);
 }
 
-module.exports = { create, get, list, bySubscription, update };
+function remove(store, id) {
+  return store.remove('subscription_items', id);
+}
+
+module.exports = { create, get, list, bySubscription, update, remove };
