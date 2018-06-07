@@ -22,4 +22,8 @@ function byItem(store, itemId) {
   return store.find('usage_records', (u) => u.subscription_item_id === itemId);
 }
 
-module.exports = { create, get, list, byItem };
+function update(store, id, patch) {
+  return store.update('usage_records', id, patch);
+}
+
+module.exports = { create, get, list, byItem, update };
