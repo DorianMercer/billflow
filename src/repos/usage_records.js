@@ -26,4 +26,8 @@ function update(store, id, patch) {
   return store.update('usage_records', id, patch);
 }
 
-module.exports = { create, get, list, byItem, update };
+function remove(store, id) {
+  return store.remove('usage_records', id);
+}
+
+module.exports = { create, get, list, byItem, update, remove };
