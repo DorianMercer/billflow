@@ -22,4 +22,8 @@ function list(store) {
   return store.all('coupons');
 }
 
-module.exports = { create, get, list };
+function byCode(store, code) {
+  return store.findOne('coupons', (c) => c.code === code);
+}
+
+module.exports = { create, get, list, byCode };
