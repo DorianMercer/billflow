@@ -18,4 +18,8 @@ function get(store, id) {
   return store.get('coupons', id);
 }
 
-module.exports = { create, get };
+function list(store) {
+  return store.all('coupons');
+}
+
+module.exports = { create, get, list };
