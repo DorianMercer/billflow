@@ -15,4 +15,8 @@ function get(store, id) {
   return store.get('tax_rates', id);
 }
 
-module.exports = { create, get };
+function list(store) {
+  return store.all('tax_rates');
+}
+
+module.exports = { create, get, list };
