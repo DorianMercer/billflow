@@ -27,4 +27,8 @@ function update(store, id, patch) {
   return store.update('tax_rates', id, patch);
 }
 
-module.exports = { create, get, list, byRegion, update };
+function remove(store, id) {
+  return store.remove('tax_rates', id);
+}
+
+module.exports = { create, get, list, byRegion, update, remove };
