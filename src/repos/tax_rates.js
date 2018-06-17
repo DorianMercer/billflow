@@ -19,4 +19,8 @@ function list(store) {
   return store.all('tax_rates');
 }
 
-module.exports = { create, get, list };
+function byRegion(store, region) {
+  return store.findOne('tax_rates', (t) => t.region === region);
+}
+
+module.exports = { create, get, list, byRegion };
