@@ -23,4 +23,8 @@ function byRegion(store, region) {
   return store.findOne('tax_rates', (t) => t.region === region);
 }
 
-module.exports = { create, get, list, byRegion };
+function update(store, id, patch) {
+  return store.update('tax_rates', id, patch);
+}
+
+module.exports = { create, get, list, byRegion, update };
