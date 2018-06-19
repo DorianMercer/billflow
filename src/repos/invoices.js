@@ -32,4 +32,8 @@ function open(store, _) {
   return store.find('invoices', (i) => i.status === 'open');
 }
 
-module.exports = { create, get, list, byCustomer, open };
+function byNumber(store, number) {
+  return store.findOne('invoices', (i) => i.number === number);
+}
+
+module.exports = { create, get, list, byCustomer, open, byNumber };
