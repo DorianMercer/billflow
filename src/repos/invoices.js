@@ -24,4 +24,8 @@ function list(store) {
   return store.all('invoices');
 }
 
-module.exports = { create, get, list };
+function byCustomer(store, customerId) {
+  return store.find('invoices', (i) => i.customer_id === customerId);
+}
+
+module.exports = { create, get, list, byCustomer };
