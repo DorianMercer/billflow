@@ -28,4 +28,8 @@ function byCustomer(store, customerId) {
   return store.find('invoices', (i) => i.customer_id === customerId);
 }
 
-module.exports = { create, get, list, byCustomer };
+function open(store, _) {
+  return store.find('invoices', (i) => i.status === 'open');
+}
+
+module.exports = { create, get, list, byCustomer, open };
