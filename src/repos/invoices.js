@@ -40,4 +40,8 @@ function update(store, id, patch) {
   return store.update('invoices', id, patch);
 }
 
-module.exports = { create, get, list, byCustomer, open, byNumber, update };
+function remove(store, id) {
+  return store.remove('invoices', id);
+}
+
+module.exports = { create, get, list, byCustomer, open, byNumber, update, remove };
