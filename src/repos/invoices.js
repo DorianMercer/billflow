@@ -36,4 +36,8 @@ function byNumber(store, number) {
   return store.findOne('invoices', (i) => i.number === number);
 }
 
-module.exports = { create, get, list, byCustomer, open, byNumber };
+function update(store, id, patch) {
+  return store.update('invoices', id, patch);
+}
+
+module.exports = { create, get, list, byCustomer, open, byNumber, update };
