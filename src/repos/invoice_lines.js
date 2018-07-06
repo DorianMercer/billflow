@@ -21,4 +21,8 @@ function list(store) {
   return store.all('invoice_lines');
 }
 
-module.exports = { create, get, list };
+function byInvoice(store, invoiceId) {
+  return store.find('invoice_lines', (l) => l.invoice_id === invoiceId);
+}
+
+module.exports = { create, get, list, byInvoice };
