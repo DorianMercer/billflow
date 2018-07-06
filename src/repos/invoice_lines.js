@@ -17,4 +17,8 @@ function get(store, id) {
   return store.get('invoice_lines', id);
 }
 
-module.exports = { create, get };
+function list(store) {
+  return store.all('invoice_lines');
+}
+
+module.exports = { create, get, list };
