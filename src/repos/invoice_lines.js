@@ -25,4 +25,8 @@ function byInvoice(store, invoiceId) {
   return store.find('invoice_lines', (l) => l.invoice_id === invoiceId);
 }
 
-module.exports = { create, get, list, byInvoice };
+function update(store, id, patch) {
+  return store.update('invoice_lines', id, patch);
+}
+
+module.exports = { create, get, list, byInvoice, update };
