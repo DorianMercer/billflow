@@ -1,0 +1,19 @@
+'use strict';
+
+// Repository for `payments`.
+function create(store, data) {
+  return store.insert('payments', {
+    invoice_id: data.invoice_id,
+    amount_cents: data.amount_cents,
+    status: data.status,
+    method: data.method,
+    failure_code: data.failure_code,
+    createdAt: data.createdAt || new Date().toISOString(),
+  });
+}
+
+function get(store, id) {
+  return store.get('payments', id);
+}
+
+module.exports = { create, get };
