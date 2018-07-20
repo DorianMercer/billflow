@@ -20,4 +20,8 @@ function list(store) {
   return store.all('payments');
 }
 
-module.exports = { create, get, list };
+function byInvoice(store, invoiceId) {
+  return store.find('payments', (p) => p.invoice_id === invoiceId);
+}
+
+module.exports = { create, get, list, byInvoice };
