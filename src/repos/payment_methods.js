@@ -29,4 +29,8 @@ function update(store, id, patch) {
   return store.update('payment_methods', id, patch);
 }
 
-module.exports = { create, get, list, byCustomer, update };
+function remove(store, id) {
+  return store.remove('payment_methods', id);
+}
+
+module.exports = { create, get, list, byCustomer, update, remove };
