@@ -25,4 +25,8 @@ function byCustomer(store, customerId) {
   return store.find('payment_methods', (m) => m.customer_id === customerId);
 }
 
-module.exports = { create, get, list, byCustomer };
+function update(store, id, patch) {
+  return store.update('payment_methods', id, patch);
+}
+
+module.exports = { create, get, list, byCustomer, update };
