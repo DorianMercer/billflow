@@ -1,0 +1,20 @@
+'use strict';
+
+// Repository for `payment_methods`.
+function create(store, data) {
+  return store.insert('payment_methods', {
+    customer_id: data.customer_id,
+    brand: data.brand,
+    last4: data.last4,
+    exp_month: data.exp_month,
+    exp_year: data.exp_year,
+    is_default: data.is_default,
+    createdAt: data.createdAt || new Date().toISOString(),
+  });
+}
+
+function get(store, id) {
+  return store.get('payment_methods', id);
+}
+
+module.exports = { create, get };
