@@ -21,4 +21,8 @@ function list(store) {
   return store.all('payment_methods');
 }
 
-module.exports = { create, get, list };
+function byCustomer(store, customerId) {
+  return store.find('payment_methods', (m) => m.customer_id === customerId);
+}
+
+module.exports = { create, get, list, byCustomer };
