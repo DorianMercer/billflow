@@ -14,4 +14,8 @@ function get(store, id) {
   return store.get('credit_notes', id);
 }
 
-module.exports = { create, get };
+function list(store) {
+  return store.all('credit_notes');
+}
+
+module.exports = { create, get, list };
