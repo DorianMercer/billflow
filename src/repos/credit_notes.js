@@ -18,4 +18,8 @@ function list(store) {
   return store.all('credit_notes');
 }
 
-module.exports = { create, get, list };
+function byInvoice(store, invoiceId) {
+  return store.find('credit_notes', (c) => c.invoice_id === invoiceId);
+}
+
+module.exports = { create, get, list, byInvoice };
