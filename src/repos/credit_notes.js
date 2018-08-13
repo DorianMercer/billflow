@@ -26,4 +26,8 @@ function update(store, id, patch) {
   return store.update('credit_notes', id, patch);
 }
 
-module.exports = { create, get, list, byInvoice, update };
+function remove(store, id) {
+  return store.remove('credit_notes', id);
+}
+
+module.exports = { create, get, list, byInvoice, update, remove };
