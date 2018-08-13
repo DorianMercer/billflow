@@ -1,0 +1,19 @@
+'use strict';
+
+// Repository for `ledger_entries`.
+function create(store, data) {
+  return store.insert('ledger_entries', {
+    account: data.account,
+    invoice_id: data.invoice_id,
+    debit_cents: data.debit_cents,
+    credit_cents: data.credit_cents,
+    memo: data.memo,
+    createdAt: data.createdAt || new Date().toISOString(),
+  });
+}
+
+function get(store, id) {
+  return store.get('ledger_entries', id);
+}
+
+module.exports = { create, get };
