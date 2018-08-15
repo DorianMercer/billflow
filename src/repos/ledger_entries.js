@@ -16,4 +16,8 @@ function get(store, id) {
   return store.get('ledger_entries', id);
 }
 
-module.exports = { create, get };
+function list(store) {
+  return store.all('ledger_entries');
+}
+
+module.exports = { create, get, list };
