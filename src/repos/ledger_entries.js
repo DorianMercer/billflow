@@ -20,4 +20,8 @@ function list(store) {
   return store.all('ledger_entries');
 }
 
-module.exports = { create, get, list };
+function byAccount(store, account) {
+  return store.find('ledger_entries', (e) => e.account === account);
+}
+
+module.exports = { create, get, list, byAccount };
