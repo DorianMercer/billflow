@@ -24,4 +24,8 @@ function byAccount(store, account) {
   return store.find('ledger_entries', (e) => e.account === account);
 }
 
-module.exports = { create, get, list, byAccount };
+function update(store, id, patch) {
+  return store.update('ledger_entries', id, patch);
+}
+
+module.exports = { create, get, list, byAccount, update };
