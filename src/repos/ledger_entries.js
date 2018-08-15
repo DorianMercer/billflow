@@ -28,4 +28,8 @@ function update(store, id, patch) {
   return store.update('ledger_entries', id, patch);
 }
 
-module.exports = { create, get, list, byAccount, update };
+function remove(store, id) {
+  return store.remove('ledger_entries', id);
+}
+
+module.exports = { create, get, list, byAccount, update, remove };
