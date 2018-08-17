@@ -1,0 +1,18 @@
+'use strict';
+
+// Repository for `dunning_attempts`.
+function create(store, data) {
+  return store.insert('dunning_attempts', {
+    invoice_id: data.invoice_id,
+    attempt: data.attempt,
+    next_retry_at: data.next_retry_at,
+    outcome: data.outcome,
+    createdAt: data.createdAt || new Date().toISOString(),
+  });
+}
+
+function get(store, id) {
+  return store.get('dunning_attempts', id);
+}
+
+module.exports = { create, get };
