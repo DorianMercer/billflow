@@ -15,4 +15,8 @@ function get(store, id) {
   return store.get('dunning_attempts', id);
 }
 
-module.exports = { create, get };
+function list(store) {
+  return store.all('dunning_attempts');
+}
+
+module.exports = { create, get, list };
