@@ -19,4 +19,8 @@ function list(store) {
   return store.all('dunning_attempts');
 }
 
-module.exports = { create, get, list };
+function byInvoice(store, invoiceId) {
+  return store.find('dunning_attempts', (d) => d.invoice_id === invoiceId);
+}
+
+module.exports = { create, get, list, byInvoice };
