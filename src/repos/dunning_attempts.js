@@ -23,4 +23,8 @@ function byInvoice(store, invoiceId) {
   return store.find('dunning_attempts', (d) => d.invoice_id === invoiceId);
 }
 
-module.exports = { create, get, list, byInvoice };
+function update(store, id, patch) {
+  return store.update('dunning_attempts', id, patch);
+}
+
+module.exports = { create, get, list, byInvoice, update };
