@@ -24,4 +24,8 @@ function byOrg(store, orgId) {
   return store.find('webhook_endpoints', (w) => w.org_id === orgId && w.active);
 }
 
-module.exports = { create, get, list, byOrg };
+function update(store, id, patch) {
+  return store.update('webhook_endpoints', id, patch);
+}
+
+module.exports = { create, get, list, byOrg, update };
