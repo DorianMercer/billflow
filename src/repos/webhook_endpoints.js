@@ -20,4 +20,8 @@ function list(store) {
   return store.all('webhook_endpoints');
 }
 
-module.exports = { create, get, list };
+function byOrg(store, orgId) {
+  return store.find('webhook_endpoints', (w) => w.org_id === orgId && w.active);
+}
+
+module.exports = { create, get, list, byOrg };
