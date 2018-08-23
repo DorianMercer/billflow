@@ -16,4 +16,8 @@ function get(store, id) {
   return store.get('webhook_endpoints', id);
 }
 
-module.exports = { create, get };
+function list(store) {
+  return store.all('webhook_endpoints');
+}
+
+module.exports = { create, get, list };
