@@ -28,4 +28,8 @@ function update(store, id, patch) {
   return store.update('webhook_endpoints', id, patch);
 }
 
-module.exports = { create, get, list, byOrg, update };
+function remove(store, id) {
+  return store.remove('webhook_endpoints', id);
+}
+
+module.exports = { create, get, list, byOrg, update, remove };
