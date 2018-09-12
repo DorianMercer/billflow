@@ -27,4 +27,8 @@ function update(store, id, patch) {
   return store.update('webhook_deliveries', id, patch);
 }
 
-module.exports = { create, get, list, byEndpoint, update };
+function remove(store, id) {
+  return store.remove('webhook_deliveries', id);
+}
+
+module.exports = { create, get, list, byEndpoint, update, remove };
