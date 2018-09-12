@@ -19,4 +19,8 @@ function list(store) {
   return store.all('webhook_deliveries');
 }
 
-module.exports = { create, get, list };
+function byEndpoint(store, endpointId) {
+  return store.find('webhook_deliveries', (d) => d.endpoint_id === endpointId);
+}
+
+module.exports = { create, get, list, byEndpoint };
