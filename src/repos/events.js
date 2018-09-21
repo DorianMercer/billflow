@@ -18,4 +18,8 @@ function list(store) {
   return store.all('events');
 }
 
-module.exports = { create, get, list };
+function byType(store, type) {
+  return store.find('events', (e) => e.type === type);
+}
+
+module.exports = { create, get, list, byType };
