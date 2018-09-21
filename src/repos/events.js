@@ -22,4 +22,8 @@ function byType(store, type) {
   return store.find('events', (e) => e.type === type);
 }
 
-module.exports = { create, get, list, byType };
+function update(store, id, patch) {
+  return store.update('events', id, patch);
+}
+
+module.exports = { create, get, list, byType, update };
