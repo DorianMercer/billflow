@@ -1,0 +1,18 @@
+'use strict';
+
+// Repository for `audit_logs`.
+function create(store, data) {
+  return store.insert('audit_logs', {
+    org_id: data.org_id,
+    actor: data.actor,
+    action: data.action,
+    target: data.target,
+    createdAt: data.createdAt || new Date().toISOString(),
+  });
+}
+
+function get(store, id) {
+  return store.get('audit_logs', id);
+}
+
+module.exports = { create, get };
