@@ -19,4 +19,8 @@ function list(store) {
   return store.all('audit_logs');
 }
 
-module.exports = { create, get, list };
+function byOrg(store, orgId) {
+  return store.find('audit_logs', (a) => a.org_id === orgId);
+}
+
+module.exports = { create, get, list, byOrg };
