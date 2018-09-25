@@ -15,4 +15,8 @@ function get(store, id) {
   return store.get('audit_logs', id);
 }
 
-module.exports = { create, get };
+function list(store) {
+  return store.all('audit_logs');
+}
+
+module.exports = { create, get, list };
