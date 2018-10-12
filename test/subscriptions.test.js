@@ -1,8 +1,24 @@
 'use strict';
 const { Store } = require('../src/store');
-const repo = require('../src/repos/subscriptions');
+const { setNow } = require('../src/clock');
+const customers = require('../src/repos/customers');
+const products = require('../src/repos/products');
+const plans = require('../src/repos/plans');
+const subsRepo = require('../src/repos/subscriptions');
+const { createSubscription, renew, cancel } = require('../src/services/subscriptions');
 
+setNow('2018-04-01T00:00:00Z');
 const store = new Store();
-const row = repo.create(store, { customer_id: 1, status: 'sample', current_period_start: 'sample', current_period_end: 'sample', cancel_at_period_end: true });
-check(repo.get(store, row.id).id === row.id, 'subscriptions create/get');
-check(repo.list(store).length === 1, 'subscriptions list');
+const c = customers.create(store, { org_id: 1, name: 'Acme', email: 'c@acme.test', currency: 'usd', balance_cents: 0, tax_exempt: false });
+const p = products.create(store, { org_id: 1, name: 'SaaS', code: 'saas', active: true });
+const plan = plans.create(store, { product_id: p.id, nickname: 'Pro Monthly', amount_cents: 4900, currency: 'usd', interval: 'month', interval_count: 1, usage_type: 'licensed', trial_days: 0 });
+const sub = createSubscription(store, c, plan.id, 2);
+check(sub.status === 'active', 'subscription active when no trial');
+const periodEnd = new Date(sub.current_period_end);
+setNow(periodEnd.toISOString());
+const invoice = renew(store, c, sub.id);
+check(invoice.total_cents === 9800, 'renewal invoice for 2 seats');
+check(new Date(subsRepo.get(store, sub.id).current_period_end) > periodEnd, 'period advanced');
+cancel(store, sub.id, false);
+check(subsRepo.get(store, sub.id).status === 'canceled', 'cancel immediately');
+setNow(null);
