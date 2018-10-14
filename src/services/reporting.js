@@ -32,4 +32,9 @@ function outstanding(store) {
   return invoices.open(store).reduce((a, i) => a + (i.total_cents - i.amount_paid_cents), 0);
 }
 
-module.exports = { monthlyAmount, mrr, arr, outstanding };
+function churnRate(store, canceled, activeStart) {
+  if (!activeStart) return 0;
+  return Math.round((canceled / activeStart) * 1000) / 1000;
+}
+
+module.exports = { monthlyAmount, mrr, arr, outstanding, churnRate };
