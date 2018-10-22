@@ -16,6 +16,9 @@ function makeRegistry() {
     has: function (key) {
       return Object.prototype.hasOwnProperty.call(seen, key);
     },
+    forget: function (key) {
+      delete seen[key];
+    },
   };
 }
 
