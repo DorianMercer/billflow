@@ -1,0 +1,20 @@
+openapi: 3.0.0
+info:
+  title: billflow API
+  version: 1.4.0
+paths:
+  /v1/customers:
+    post:
+      summary: Create a customer
+      responses:
+        '201': { description: created }
+  /v1/invoices:
+    get:
+      summary: List open invoices
+      responses:
+        '200': { description: ok }
+  /v1/subscriptions/{customerId}:
+    get:
+      summary: List a customer's subscriptions
+      responses:
+        '200': { description: ok }
